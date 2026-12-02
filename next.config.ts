@@ -32,7 +32,20 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   async redirects() {
+    // Other addresses of the same site (e.g. "rentobots.com,new.rentobots.com") are sent to the
+    // main address in NEXT_PUBLIC_SITE_URL, so the site and its admin login live on one address.
+    const main = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/+$/, '')
+    const others = (process.env.REDIRECT_HOSTS || '')
+      .split(',')
+      .map((h) => h.trim().toLowerCase())
+      .filter((h) => h && main && h !== new URL(main).host)
     return [
+      ...others.map((host) => ({
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: host.replace(/\./g, '\\.') }],
+        destination: `${main}/:path*`,
+        permanent: true,
+      })),
       // Old links (/case-studies.html) go to the clean URL (/case-studies), like the current site.
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/:page([a-z0-9-]+).html', destination: '/:page', permanent: true },
