@@ -283,7 +283,7 @@ export interface Product {
    * Short id for links, e.g. "g1-edu-u8". Lowercase, no spaces.
    */
   slug: string;
-  category: 'humanoid' | 'quadruped' | 'cobot' | 'cleaning' | 'delivery' | 'lawn' | 'companion';
+  category: 'humanoid' | 'quadruped' | 'cobot' | 'cleaning' | 'delivery' | 'lawn' | 'companion' | 'amr';
   image: number | Media;
   description: string;
   specs?:

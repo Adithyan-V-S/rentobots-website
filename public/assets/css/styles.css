@@ -137,3 +137,19 @@ background:linear-gradient(#3FC1FF,#3FC1FF) left top/16px 2px no-repeat,linear-g
 }
 /* Dropdown lists are drawn by the browser: keep them dark so options are readable */
 select option{background-color:#111214;color:#FFFFFF}
+/* Main menu dropdowns (Robots, Services, Company) */
+.rb-dd{position:relative}
+.rb-dd-btn{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;font-size:14px;font-weight:500;color:#9C9C9D;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:44px}
+.rb-dd-btn:hover,.rb-dd.rb-open .rb-dd-btn{color:#FFFFFF}
+.rb-dd-btn.rb-on{color:rgb(63,193,255)}
+.rb-dd-btn:focus-visible{outline:2px solid rgb(63,193,255);outline-offset:4px;border-radius:6px}
+.rb-dd-btn svg{transition:transform .2s ease}
+.rb-dd.rb-open .rb-dd-btn svg{transform:rotate(180deg)}
+.rb-dd-menu{position:absolute;top:100%;left:-12px;min-width:200px;margin-top:4px;padding:8px;background:#07080a;border:1px solid #1b1c1e;border-radius:14px;box-shadow:rgba(0,0,0,.45) 0 8px 40px 4px,rgba(255,255,255,.06) 0 0 0 1px inset;display:none;flex-direction:column;gap:2px;z-index:40}
+.rb-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.rb-dd.rb-open .rb-dd-menu{display:flex}
+@media (hover:hover){.rb-dd:hover .rb-dd-menu{display:flex}.rb-dd:hover .rb-dd-btn{color:#FFFFFF}.rb-dd:hover .rb-dd-btn.rb-on{color:rgb(63,193,255)}}
+.rb-nav .rb-dd-menu a{display:block;padding:10px 12px;border-radius:9px;color:#E6E6E6 !important;font-size:14px;white-space:nowrap}
+.rb-nav .rb-dd-menu a:hover{background:#111214;color:#FFFFFF !important}
+.rb-nav .rb-dd-menu a[aria-current]{color:rgb(63,193,255) !important;background:#111214}
+@media (prefers-reduced-motion:reduce){.rb-dd-btn svg{transition:none}}

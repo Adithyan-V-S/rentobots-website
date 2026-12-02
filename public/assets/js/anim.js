@@ -142,3 +142,33 @@
     }
   });
 })();
+
+/* Main menu dropdowns: open on tap/click (hover also works with a mouse),
+   close on a tap outside, on choosing a link, or with Esc. */
+(function () {
+  'use strict';
+  function closeAll(except) {
+    var open = document.querySelectorAll('.rb-dd.rb-open');
+    for (var i = 0; i < open.length; i++) {
+      if (open[i] === except) continue;
+      open[i].classList.remove('rb-open');
+      var b = open[i].querySelector('.rb-dd-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.rb-dd-btn');
+    if (btn) {
+      var dd = btn.parentNode, open = !dd.classList.contains('rb-open');
+      closeAll(dd);
+      dd.classList.toggle('rb-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if (!(e.target.closest && e.target.closest('.rb-dd-menu'))) closeAll();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.rb-dd.rb-open');
+    if (open) { closeAll(); var b = open.querySelector('.rb-dd-btn'); if (b) b.focus(); }
+  });
+})();
