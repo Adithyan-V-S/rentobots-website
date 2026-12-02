@@ -16,6 +16,7 @@ export const PRODUCT_CATEGORY_INFO = [
   { value: 'delivery', label: 'Delivery robot', plural: 'Delivery' },
   { value: 'lawn', label: 'Lawn mower', plural: 'Lawn mowing' },
   { value: 'companion', label: 'Companion robot', plural: 'Companion' },
+  { value: 'amr', label: 'Mobile robot (AMR)', plural: 'AMRs & carriers' },
 ] as const
 
 export const PRODUCT_CATEGORIES = PRODUCT_CATEGORY_INFO.map(({ label, value }) => ({ label, value }))
